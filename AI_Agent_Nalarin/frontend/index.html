@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nalarin | Analisis soal kuliah</title>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=11">
+<script src="data.js?v=15" defer></script><script src="engine.js?v=15" defer></script><script src="ui.js?v=15" defer></script><script src="move.js?v=6" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Ke isi utama</a>
+<header><div class="wrap head">
+<div class="logo"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--action)"/><path d="M10 29V15a4 4 0 0 1 7-3l12 16V11" stroke="var(--on)" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Nalarin</div>
+<nav aria-label="Utama"><button data-page="home" aria-current="page">Analisis</button><button data-page="history">Riwayat</button><button data-page="guide">Panduan Bloom</button></nav>
+<button id="theme" aria-label="Mode gelap" aria-pressed="false" title="Mode gelap"><span aria-hidden="true"></span></button>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+<noscript>Aktifkan JavaScript untuk menjalankan analisis.</noscript>
+<section id="home">
+<div class="desk">
+<div class="work">
+<h1 data-reveal>Bedah soal kuliah</h1>
+<p class="lead">Tulis satu soal kuliah. Nalarin akan memperkirakan tingkat berpikirnya menurut Taksonomi Bloom dan memberi petunjuk untuk menjawabnya.</p>
+<form novalidate>
+<div class="row"><label for="q">Pertanyaan kuliah</label><small id="count">0 / 500</small></div>
+<textarea data-lenis-prevent id="q" maxlength="500" required aria-describedby="err count" placeholder="Apa yang dimaksud dengan machine learning?"></textarea>
+<div id="err" role="status" aria-live="polite" aria-atomic="true"></div>
+<label for="t">Topik <small>(opsional)</small></label>
+<input id="t" maxlength="100" placeholder="Misalnya, machine learning" aria-describedby="topic-help">
+<small id="topic-help">Biarkan kosong agar Nalarin mengenali topik dari soal. Kamu bisa mengubahnya sebelum menganalisis.</small>
+<label hidden id="consent"><input type="checkbox" id="online">Gunakan AI Coach untuk soal ini. Soal, topik dan level dikirim ke Groq. Jangan masukkan data pribadi.</label>
+<button class="primary" id="submit" disabled>Memuat model…</button>
+</form>
+<div class="examples"><b>Contoh soal</b><button>Machine learning</button><button>Jaringan saraf</button><button>SVM dan Decision Tree</button></div>
+</div>
+<section id="res" hidden tabindex="-1" aria-label="Hasil analisis"></section>
+<aside aria-label="Kartu latihan Bloom">
+<div class="deck-frame">
+<div class="stack"><div class="flash">
+<div class="row"><strong>Kartu latihan</strong><span id="position"></span></div>
+<div aria-live="polite" aria-atomic="true" id="face">
+<div class="scale" aria-hidden="true"><div class="level" id="big">C4</div><div class="steps"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<h2 id="name"></h2><p class="prompt" id="sample"></p>
+</div>
+<button class="use-card">Pakai pertanyaan ini</button>
+</div></div>
+</div>
+<div class="switch" role="group" aria-label="Pilih tingkat latihan"></div>
+<p class="deck-tip">Geser kartu atau pilih C1 sampai C6 untuk mengganti soal.</p>
+</aside>
+</div>
+</section>
+<section hidden id="history">
+<h1 data-reveal>Riwayat analisis</h1><p class="lead">Hingga 30 pertanyaan terakhir tersimpan selama sesi ini. Unduh sebelum memuat ulang halaman.</p>
+<div class="actions" id="tools"><button id="download" class="primary">Unduh riwayat</button><button id="reset" class="plain">Hapus riwayat</button></div>
+<div id="log"></div>
+</section>
+<section id="guide" hidden><h1 data-reveal>Panduan Bloom</h1><p class="lead">Bagaimana cara membahas basis data di tiap tingkat Bloom? Pilih satu tingkat untuk mencoba soalnya.</p></section>
+<section id="legend">
+<h2 data-reveal>Enam tingkat berpikir</h2>
+<p>Taksonomi Bloom versi asli mengelompokkan soal berdasarkan kemampuan yang dibutuhkan untuk menjawabnya.</p>
+<div id="rows"></div>
+</section>
+</main>
+<footer class="wrap">Hasil ini hanya memperkirakan tingkat berpikir yang diminta soal. Jika ada beberapa perintah, coba analisis satu per satu.</footer>
+<dialog aria-labelledby="confirm"><h2 id="confirm">Hapus semua riwayat?</h2><p>Pertanyaan dan saran dalam sesi ini akan hilang.</p><div class="actions"><button class="plain" id="cancel" autofocus>Batal</button><button class="primary" id="remove">Hapus semua</button></div></dialog>
+</body></html>
